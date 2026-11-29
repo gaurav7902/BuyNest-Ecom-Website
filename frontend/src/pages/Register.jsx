@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext.jsx";
 import toast from "react-hot-toast";
 import "../styles/Auth.css";
-import { apiUrl } from "../config/api";
+import { apiFetch } from "../config/api";
 
 const Register = () => {
   const [name, setName] = useState("");
@@ -15,8 +15,22 @@ const Register = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (password !== confirmPassword) {
+      toast.error("Passwords do not match.");
+      return;
+    }
+    if (
+      password.length < 8 ||
+      !/[A-Za-z]/.test(password) ||
+      !/\d/.test(password)
+    ) {
+      toast.error(
+        "Password must be at least 8 characters with a letter and a number.",
+      );
+      return;
+    }
     try {
-      const response = await fetch(apiUrl("/auth/register"), {
+      const response = await apiFetch("/auth/register", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -82,7 +96,9 @@ const Register = () => {
             <input
               type="password"
               id="password"
-              placeholder="Create a password"
+              placeholder="At least 8 characters, with a letter and a number"
+              minLength={8}
+              maxLength={72}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required

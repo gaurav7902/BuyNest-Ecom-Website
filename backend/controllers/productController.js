@@ -28,7 +28,6 @@ const getProductById = async (req, res) => {
         console.error(error);
         res.status(500).json({
             message: "Server Error",
-            error: error.message,
         });
     }
 };
@@ -62,7 +61,6 @@ const createProduct = async (req, res) => {
         console.error(error);
         res.status(500).json({
             message: "Server Error",
-            error: error.message,
         });
     }
 };
@@ -103,7 +101,6 @@ const updateProduct = async (req, res) => {
         console.error(error);
         res.status(500).json({
             message: "Server Error",
-            error: error.message,
         });
     }
 };
@@ -126,26 +123,37 @@ const deleteProduct = async (req, res) => {
         console.error(error);
         res.status(500).json({
             message: "Server Error",
-            error: error.message,
         });
     }
 };
 
+// Public storefront: only active (in-stock) products.
 const getProducts = async (req, res) => {
     try {
-        const products = await Product.find({});
+        const products = await Product.find({isActive: true});
         res.json(products);
     } catch (error) {
         console.error(error);
         res.status(500).json({
             message: "Server Error",
-            error: error.message,
         });
+    }
+};
+
+// Admin panel: every product, including inactive (out-of-stock) ones.
+const getAllProductsAdmin = async (req, res) => {
+    try {
+        const products = await Product.find({});
+        res.json(products);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({message: "Server Error"});
     }
 };
 
 export {
     getProducts,
+    getAllProductsAdmin,
     getProductById,
     createProduct,
     updateProduct,

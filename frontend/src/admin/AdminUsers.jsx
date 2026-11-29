@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useContext } from "react";
 import { AuthContext } from "../context/AuthContext";
 import styles from "./AdminUsers.module.css";
-import { apiUrl } from "../config/api";
+import { apiFetch } from "../config/api";
 
 const AdminUsers = () => {
   const { user } = useContext(AuthContext);
@@ -9,9 +9,7 @@ const AdminUsers = () => {
 
   useEffect(() => {
     const fetchUsers = async () => {
-      const res = await fetch(apiUrl("/auth/users"), {
-        headers: { Authorization: `Bearer ${user.token}` },
-      });
+      const res = await apiFetch("/auth/users");
       const data = await res.json();
       setUsers(Array.isArray(data) ? data : []);
     };

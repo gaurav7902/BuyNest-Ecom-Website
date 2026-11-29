@@ -26,8 +26,16 @@ const userSchema = new mongoose.Schema(
             type: Boolean,
             default: false,
         },
-        otp: {
+        // Email verification OTP. Only a keyed hash is stored, never the code.
+        otpHash: {
             type: String,
+        },
+        otpExpires: {
+            type: Date,
+        },
+        otpAttempts: {
+            type: Number,
+            default: 0,
         },
     },
     {

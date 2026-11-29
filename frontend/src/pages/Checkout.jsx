@@ -6,7 +6,7 @@ import { clearCart } from "../redux/cartSlice";
 import toast from "react-hot-toast";
 import "../styles/Checkout.css";
 import { AuthContext } from "../context/AuthContext.jsx";
-import { apiUrl } from "../config/api";
+import { apiUrl, apiRequestConfig } from "../config/api";
 
 const Checkout = () => {
   const { user } = useContext(AuthContext);
@@ -50,12 +50,6 @@ const Checkout = () => {
     setLoading(true);
     setError("");
 
-    const authHeader = {
-      headers: {
-        Authorization: `Bearer ${JSON.parse(localStorage.getItem("userInfo"))?.token}`,
-      },
-    };
-
     try {
       // 1. Create Razorpay Order
       const paymentResponse = await axios.post(
@@ -67,7 +61,7 @@ const Checkout = () => {
           })),
           address,
         },
-        authHeader,
+        apiRequestConfig,
       );
 
       const { order: razorpayOrder, totalAmount } = paymentResponse.data;
@@ -96,7 +90,7 @@ const Checkout = () => {
                 razorpay_payment_id: response.razorpay_payment_id,
                 razorpay_signature: response.razorpay_signature,
               },
-              authHeader,
+              apiRequestConfig,
             );
 
             dispatch(clearCart());

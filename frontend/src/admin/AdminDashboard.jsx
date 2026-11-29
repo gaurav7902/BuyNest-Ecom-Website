@@ -3,7 +3,7 @@ import { AuthContext } from "../context/AuthContext";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import styles from "./AdminDashboard.module.css";
-import { apiUrl } from "../config/api";
+import { apiFetch } from "../config/api";
 
 const AdminDashboard = () => {
   const { user } = useContext(AuthContext);
@@ -18,9 +18,7 @@ const AdminDashboard = () => {
 
     const fetchStats = async () => {
       try {
-        const res = await fetch(apiUrl("/analytics/stats"), {
-          headers: { Authorization: `Bearer ${user.token}` },
-        });
+        const res = await apiFetch("/analytics/stats");
         const data = await res.json();
         if (res.ok) {
           setStats(data);

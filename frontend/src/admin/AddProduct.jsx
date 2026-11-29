@@ -1,12 +1,10 @@
-import React, { useState, useContext } from "react";
-import { AuthContext } from "../context/AuthContext";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import styles from "./AddProduct.module.css";
-import { apiUrl } from "../config/api";
+import { apiFetch } from "../config/api";
 
 const AddProduct = () => {
-  const { user } = useContext(AuthContext);
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
@@ -36,9 +34,8 @@ const AddProduct = () => {
     data.append("image", image);
 
     try {
-      const res = await fetch(apiUrl("/products"), {
+      const res = await apiFetch("/products", {
         method: "POST",
-        headers: { Authorization: `Bearer ${user.token}` },
         body: data,
       });
       const responseData = await res.json();

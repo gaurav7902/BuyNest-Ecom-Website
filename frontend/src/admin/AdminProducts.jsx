@@ -1,16 +1,14 @@
-import React, { useEffect, useState, useContext } from "react";
-import { AuthContext } from "../context/AuthContext";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import styles from "./AdminProducts.module.css";
-import { apiUrl } from "../config/api";
+import { apiFetch } from "../config/api";
 
 const AdminProducts = () => {
-  const { user } = useContext(AuthContext);
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
     const fetchProducts = async () => {
-      const res = await fetch(apiUrl("/products"));
+      const res = await apiFetch("/products/admin/all");
       const data = await res.json();
       setProducts(Array.isArray(data) ? data : []);
     };
@@ -19,9 +17,8 @@ const AdminProducts = () => {
 
   const handleDelete = async (id) => {
     if (window.confirm("Are you strictly sure you want to delete this?")) {
-      const res = await fetch(apiUrl(`/products/${id}`), {
+      const res = await apiFetch(`/products/${id}`, {
         method: "DELETE",
-        headers: { Authorization: `Bearer ${user.token}` },
       });
       if (res.ok) {
         setProducts(products.filter((p) => p._id !== id));

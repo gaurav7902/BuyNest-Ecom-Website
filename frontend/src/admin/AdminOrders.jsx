@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useContext } from "react";
 import { AuthContext } from "../context/AuthContext";
 import styles from "./AdminOrders.module.css";
-import { apiUrl } from "../config/api";
+import { apiFetch } from "../config/api";
 
 const AdminOrders = () => {
   const { user } = useContext(AuthContext);
@@ -9,9 +9,7 @@ const AdminOrders = () => {
 
   useEffect(() => {
     const fetchOrders = async () => {
-      const res = await fetch(apiUrl("/orders"), {
-        headers: { Authorization: `Bearer ${user.token}` },
-      });
+      const res = await apiFetch("/orders");
       const data = await res.json();
       setOrders(Array.isArray(data) ? data : []);
     };
@@ -19,11 +17,10 @@ const AdminOrders = () => {
   }, [user]);
 
   const updateStatus = async (id, status) => {
-    const res = await fetch(apiUrl(`/orders/${id}/status`), {
+    const res = await apiFetch(`/orders/${id}/status`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${user.token}`,
       },
       body: JSON.stringify({ status }),
     });

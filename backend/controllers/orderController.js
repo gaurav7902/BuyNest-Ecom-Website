@@ -11,7 +11,6 @@ const getOrderByUserId = async (req, res) => {
         console.error(error);
         res.status(500).json({
             message: "Internal Server Error",
-            error: error.message,
         });
     }
 };
@@ -26,7 +25,6 @@ const getAllOrders = async (req, res) => {
         console.error(error);
         res.status(500).json({
             message: "Internal Server Error",
-            error: error.message,
         });
     }
 };
@@ -56,7 +54,6 @@ const updateOrderStatus = async (req, res) => {
         console.error(error);
         res.status(500).json({
             message: "Internal Server Error",
-            error: error.message,
         });
     }
 };

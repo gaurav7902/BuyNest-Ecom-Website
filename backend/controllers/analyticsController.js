@@ -27,7 +27,6 @@ const getAdminStats = async (req, res) => {
         res.status(500).json({
             success: false,
             message: "Failed to fetch admin stats",
-            error: error.message,
         });
     }
 };
